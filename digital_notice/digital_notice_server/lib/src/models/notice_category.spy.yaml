@@ -1,0 +1,10 @@
+class: NoticeCategory
+table: notice_category
+fields:
+  name: String
+  description: String?
+  createdAt: DateTime, default=now
+indexes:
+  notice_category_name_idx:
+    fields: name
+    unique: true

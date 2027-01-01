@@ -1,0 +1,20 @@
+class: Notice
+table: notice
+fields:
+  title: String
+  description: String
+  categoryId: int
+  categoryName: String
+  authorId: int
+  authorName: String
+  publishedAt: DateTime
+  expiresAt: DateTime?
+  isPublished: bool, default=false
+  isPinned: bool, default=false
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  notice_category_idx:
+    fields: categoryId
+  notice_published_idx:
+    fields: isPublished, isPinned, publishedAt

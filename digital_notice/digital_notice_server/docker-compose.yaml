@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: digital_notice
+      POSTGRES_PASSWORD: "l5K_P8NZZRlOmkaF3tIDx84MDqAAjQy-"
+    volumes:
+      - digital_notice_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: digital_notice_test
+      POSTGRES_PASSWORD: "ARoH9HciRsyI8l-BVcs95FBdL2oATuG_"
+    volumes:
+      - digital_notice_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  digital_notice_data:
+  digital_notice_test_data:

@@ -1,0 +1,19 @@
+auth:
+  - register:
+  - login:
+  - logout:
+  - getProfile:
+  - updateProfile:
+notice:
+  - getCategories:
+  - createCategory:
+  - getNotices:
+  - getNoticeById:
+  - createNotice:
+  - updateNotice:
+  - deleteNotice:
+  - togglePublish:
+  - togglePin:
+  - getDashboardStats:
+greeting:
+  - hello:

@@ -1,0 +1,9 @@
+.dart_tool/
+.serverpod/
+.scloud/
+build/
+pubspec_overrides.yaml
+**/config/passwords.yaml
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/ephemeral/

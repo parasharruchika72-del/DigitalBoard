@@ -1,0 +1,12 @@
+class: UserProfile
+table: user_profile
+fields:
+  name: String
+  email: String
+  passwordHash: String?, scope=serverOnly
+  role: String, default='user'
+  createdAt: DateTime, default=now
+indexes:
+  user_profile_email_idx:
+    fields: email
+    unique: true
