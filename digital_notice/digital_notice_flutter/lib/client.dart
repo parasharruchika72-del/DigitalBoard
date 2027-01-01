@@ -22,8 +22,21 @@ final TokenAuthKeyProvider authKeyProvider = TokenAuthKeyProvider();
 
 late final Client client;
 
+Future<String> _resolveServerUrl() async {
+  const envUrl = String.fromEnvironment('SERVER_URL');
+  if (envUrl.isNotEmpty) return envUrl;
+  if (kIsWeb) {
+    final host = Uri.base.host;
+    if (host.endsWith('.serverpod.space') && !host.contains('.api.')) {
+      final project = host.split('.').first;
+      return 'https://$project.api.serverpod.space/';
+    }
+  }
+  return await serverUrl;
+}
+
 Future<void> initializeClient() async {
-  client = Client(await serverUrl)
+  client = Client(await _resolveServerUrl())
     ..connectivityMonitor = FlutterConnectivityMonitor()
     ..authKeyProvider = authKeyProvider;
 }
